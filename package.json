@@ -1,0 +1,173 @@
+{
+  "name": "cp-desk",
+  "displayName": "CP Desk · 竞赛助手",
+  "version": "1.1.0",
+  "publisher": "local-cpc",
+  "description": "分栏看题与公式，导入 Codeforces、AtCoder、牛客样例，一键运行 C++ 并对比输出。支持 CPH。",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "cpdesk.open",
+        "category": "CP Desk",
+        "title": "打开竞赛题目 / 导入样例",
+        "icon": "$(book)"
+      },
+      {
+        "command": "cpdesk.attach",
+        "category": "CP Desk",
+        "title": "给当前 C++ 文件关联题目"
+      },
+      {
+        "command": "cpdesk.show",
+        "category": "CP Desk",
+        "title": "显示当前题面",
+        "icon": "$(notebook)"
+      },
+      {
+        "command": "cpdesk.run",
+        "category": "CP Desk",
+        "title": "运行全部样例并对比",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "cpdesk.submit",
+        "category": "CP Desk",
+        "title": "复制代码并打开官方提交页"
+      },
+      {
+        "command": "cpdesk.recent",
+        "category": "CP Desk",
+        "title": "最近打开的题目"
+      },
+      {
+        "command": "cpdesk.login",
+        "category": "CP Desk",
+        "title": "AtCoder 终端登录（准备 oj 命令）"
+      },
+      {
+        "command": "cpdesk.cli",
+        "category": "CP Desk",
+        "title": "AtCoder 终端提交（准备 oj 命令）"
+      },
+      {
+        "command": "cpdesk.check",
+        "category": "CP Desk",
+        "title": "检查 C++ 编译环境"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cpdesk.run",
+          "when": "resourceLangId == cpp && resourceScheme == file",
+          "group": "navigation@1"
+        },
+        {
+          "command": "cpdesk.show",
+          "when": "resourceLangId == cpp && resourceScheme == file",
+          "group": "navigation@2"
+        },
+        {
+          "command": "cpdesk.attach",
+          "when": "resourceLangId == cpp && resourceScheme == file",
+          "group": "cpdesk@1"
+        },
+        {
+          "command": "cpdesk.submit",
+          "when": "resourceLangId == cpp && resourceScheme == file",
+          "group": "cpdesk@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cpdesk.open",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o"
+      },
+      {
+        "command": "cpdesk.run",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorLangId == cpp && resourceScheme == file"
+      },
+      {
+        "command": "cpdesk.show",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
+        "when": "editorLangId == cpp && resourceScheme == file"
+      }
+    ],
+    "configuration": {
+      "title": "CP Desk",
+      "properties": {
+        "cpdesk.archiveFallback": {
+          "type": "boolean",
+          "default": true,
+          "description": "CF 或 AtCoder 公开题面获取失败时，在洛谷公开题库按题号查找。"
+        },
+        "cpdesk.timeLimitMs": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 60000,
+          "description": "每组样例超时毫秒数，0 使用题面时限（最少 1 秒）。"
+        },
+        "cpdesk.autoCPH": {
+          "type": "boolean",
+          "default": true,
+          "description": "新题目同时生成 CPH 的 .cph 样例文件。已有文件不会被覆盖。"
+        },
+        "cpdesk.compilerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "GNU g++ 程序路径或命令名，不含参数。留空时依次检查 CPH、Homebrew 和 PATH。"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "markdown-it": "14.3.3",
+    "parse5": "6.0.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Code92007/cp-desk.git"
+  },
+  "homepage": "https://github.com/Code92007/cp-desk",
+  "bugs": {
+    "url": "https://github.com/Code92007/cp-desk/issues"
+  },
+  "author": "Code92007",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "python3 scripts/package.py",
+    "format": "prettier --write \"*.js\" \"test/*.js\" package.json"
+  }
+}
